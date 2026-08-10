@@ -1,6 +1,6 @@
 # Johan Thorén
 
-I build practical software end to end: commercial macOS products, AI-agent tooling, and infrastructure/monitoring libraries, mostly in Swift and Rust.
+I build practical software end to end: commercial Apple products, AI-agent tooling, and infrastructure/monitoring libraries, mostly in Swift and Rust.
 
 ## Commercial products
 
@@ -22,13 +22,13 @@ I build practical software end to end: commercial macOS products, AI-agent tooli
 
 ### [Dashcam Export](https://dashcamexport.com)
 
-**Status:** shipped commercial product, private source
+**Status:** shipped commercial product, private source (v2 freemium on the Mac App Store)
 
-**What it is:** a native macOS dashcam footage manager for session navigation and export, built solo.
+**What it is:** a native macOS multi-camera dashcam viewer and exporter. Up to six angles in sync (including Tesla HW4), five export layouts, multi-session trip compile, GPS route overlay with optional speed, and on-device Pro privacy tools (automatic face masking and drawn privacy zones). Free to use with watermarked exports; Pro is a one-time unlock. Built solo.
 
 **Stack:**
 - **macOS app:** Swift, SwiftUI/AppKit, AVFoundation/AVKit, CoreMedia
-- **Video and location:** VideoToolbox, Metal, MapKit/CoreLocation
+- **Video, privacy, and location:** VideoToolbox, Metal, Vision, MapKit/CoreLocation
 - **Persistence and commerce:** GRDB/SQLite, StoreKit
 - **Build and release:** XcodeGen, fastlane
 - **Website:** Next.js, React, TypeScript, Cloudflare/OpenNext
@@ -36,17 +36,32 @@ I build practical software end to end: commercial macOS products, AI-agent tooli
 
 <img src="assets/dashcam-export.png" alt="Dashcam Export GPS map view" width="420">
 
+### [Bar Bear](https://barbear.fit)
+
+**Status:** upcoming commercial product, private source (waitlist open)
+
+**What it is:** an offline-first strength-training app for iPhone and Apple Watch. Runs your program (or your coach's) set by set: warm-ups, rep ranges, RPE, plate math across mixed gyms, honest history, and a Watch recorder that works with the phone left behind. Coach plan for enrolling lifters and proposing adjustments. Built solo.
+
+**Stack:**
+- **iPhone and Apple Watch:** Swift 6, SwiftUI, GRDB/SQLite, WatchConnectivity / workout-session mirroring
+- **Training domain:** platform-neutral core, actor-owned local persistence, append-only training facts
+- **Backend contracts:** Supabase/Postgres (local contract environment; remote sync still in progress)
+- **Website:** static HTML/CSS/JS on Cloudflare
+- **Testing:** XCTest, Maestro (iPhone UI smoke), pgTAP
+
+<img src="assets/bar-bear.png" alt="Bar Bear Apple Watch workout views" width="420">
+
 ## Open source
 
 ### Actively maintained
 
 #### [jeff](https://github.com/johanthoren/jeff)
 
-**Status:** actively maintained open source
+**Status:** actively maintained open source (v6)
 
-**Stack:** Bash, Bats, Python, Make, jq, git/GitHub workflow tooling
+**Stack:** TypeScript/Node.js CLI, host plugins (Pi / Oh My Pi, Claude Code, Codex), Bats + Node test suites, skills and specialist agents, Make
 
-**What it is:** a task pipeline for coding agents: capture, plan, test, implement, refactor, review, audit, and validate before calling work done.
+**What it is:** a model-native quality control plane for coding agents. Fresh specialist contexts per stage, builders never sign off their own work, durable evidence, and deterministic gates before done. Code path: capture → plan + tests (red) → implement → conditional refactor → independent review → conditional security audit. Operation path for bounded non-code work: plan → execute → independent verify. Full and lite project modes; installs as one package across agent hosts.
 
 <img src="assets/jeff.png" alt="jeff terminal workflow" width="360">
 
@@ -94,7 +109,7 @@ Eight years at ITRS working with banks and exchanges across support, presales, a
 
 ## Current focus
 
-AI-agent workflows, auditable automation, retrieval/evaluation systems, macOS products, and practical developer tooling.
+AI-agent quality control, auditable automation, Apple platform products (macOS, iPhone, Watch), and practical developer tooling.
 
 Based in Manila, working globally.
 
