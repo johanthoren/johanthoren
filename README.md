@@ -45,7 +45,7 @@ I build practical software end to end: commercial desktop and mobile apps, AI-ag
 **Stack:**
 - **iPhone and Apple Watch:** Swift 6, SwiftUI, WatchConnectivity, HealthKit, StoreKit
 - **Training domain:** shared Swift core with an append-only event journal on each device
-- **Backend:** Supabase/Postgres for account sync, Swift planning service (Hummingbird)
+- **Backend:** Supabase/Postgres for account sync, Swift planning service
 - **AI connector:** MCP server in TypeScript on Cloudflare Workers
 - **Website:** static HTML/CSS/JS on Cloudflare
 - **Testing:** Swift Testing, XCTest, pgTAP
