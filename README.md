@@ -1,55 +1,56 @@
 # Johan Thorén
 
-I build practical software end to end: commercial Apple products, AI-agent tooling, and infrastructure/monitoring libraries, mostly in Swift and Rust.
+I build practical software end to end: commercial desktop and mobile apps, AI-agent tooling, and infrastructure/monitoring libraries, mostly in Swift and Rust.
 
 ## Commercial products
 
 ### [Parrot Scribe](https://parrotscribe.com)
 
-**Status:** active commercial product, private source
+**Status:** shipped commercial product, private source (1.1 on macOS; 1.2 in public beta on Windows 11)
 
-**What it is:** a macOS transcription and productivity app, built solo from app to website to licensing.
+**What it is:** private meeting transcription for Mac and Windows. Records the microphone and system audio with no meeting bot, transcribes on the computer in 28 languages, tells speakers apart, and keeps an encrypted, searchable library. Free for personal use. Pro records Zoom and Teams meetings automatically and connects your AI agent to past and live transcripts over MCP. Built solo from app to website to licensing.
 
 **Stack:**
-- **macOS app:** Swift, SwiftUI/AppKit, AVFoundation, Sparkle, KeyboardShortcuts
-- **Transcription:** WhisperKit
-- **Persistence and licensing:** GRDB/SQLite, CryptoKit/Security
-- **Backend tooling:** Rust license server, SQLite
+- **Desktop app:** Rust and Tauri, React, TypeScript
+- **Transcription:** NVIDIA Nemotron speech models, on device
+- **Persistence and security:** SQLite, XChaCha20-Poly1305, macOS Keychain and Windows data protection
+- **Licensing:** Rust license server, axum, SQLite
 - **Website:** Next.js, React, TypeScript, MDX, Cloudflare/OpenNext
-- **Testing:** XCTest, Playwright, Vitest
+- **Testing:** Rust test suites, Playwright, Vitest
 
-<img src="assets/parrot-scribe.png" alt="Parrot Scribe transcript viewer" width="500">
+<img src="assets/parrot-scribe.png" alt="Parrot Scribe library with a transcript and speaker timeline" width="500">
 
 ### [Dashcam Export](https://dashcamexport.com)
 
 **Status:** shipped commercial product, private source (v2 freemium on the Mac App Store)
 
-**What it is:** a native macOS multi-camera dashcam viewer and exporter. Up to six angles in sync (including Tesla HW4), five export layouts, multi-session trip compile, GPS route overlay with optional speed, and on-device Pro privacy tools (automatic face masking and drawn privacy zones). Free to use with watermarked exports; Pro is a one-time unlock. Built solo.
+**What it is:** a native macOS multi-camera dashcam viewer and exporter. Up to six angles in sync (including Tesla HW4), five export layouts, multi-session trip compile, GPS route overlay with optional speed, and on-device Pro privacy tools (automatic face masking and drawn privacy zones). Reads footage from Tesla, VIOFO, BlackVue, Thinkware, 70mai, Kenwood, and XEGA cameras. Free to use with watermarked exports; Pro is a one-time unlock. Built solo.
 
 **Stack:**
-- **macOS app:** Swift, SwiftUI/AppKit, AVFoundation/AVKit, CoreMedia
+- **macOS app:** Swift 6, SwiftUI/AppKit, AVFoundation/AVKit, CoreMedia
 - **Video, privacy, and location:** VideoToolbox, Metal, Vision, MapKit/CoreLocation
 - **Persistence and commerce:** GRDB/SQLite, StoreKit
 - **Build and release:** XcodeGen, fastlane
-- **Website:** Next.js, React, TypeScript, Cloudflare/OpenNext
+- **Website:** Next.js static export, React, TypeScript, Cloudflare
 - **Testing:** XCTest, Swift Testing, Playwright, Vitest
 
 <img src="assets/dashcam-export.png" alt="Dashcam Export GPS map view" width="420">
 
 ### [Bar Bear](https://barbear.fit)
 
-**Status:** upcoming commercial product, private source (waitlist open)
+**Status:** upcoming commercial product, private source (coming to the App Store)
 
-**What it is:** an offline-first strength-training app for iPhone and Apple Watch. Runs your program (or your coach's) set by set: warm-ups, rep ranges, RPE, plate math across mixed gyms, honest history, and a Watch recorder that works with the phone left behind. Coach plan for enrolling lifters and proposing adjustments. Built solo.
+**What it is:** an offline-first barbell strength log for iPhone and Apple Watch. Records a whole workout on the Watch with the phone left behind. Runs your own program, your coach's, or one it builds from a few questions, and works out warm-ups, plates for each gym, and your next weights. Imports and exports history as CSV. Connects to Claude, ChatGPT, and other AI assistants, with the lifter choosing what they may read and change. Built solo.
 
 **Stack:**
-- **iPhone and Apple Watch:** Swift 6, SwiftUI, GRDB/SQLite, WatchConnectivity / workout-session mirroring
-- **Training domain:** platform-neutral core, actor-owned local persistence, append-only training facts
-- **Backend contracts:** Supabase/Postgres (local contract environment; remote sync still in progress)
+- **iPhone and Apple Watch:** Swift 6, SwiftUI, WatchConnectivity, HealthKit, StoreKit
+- **Training domain:** shared Swift core with an append-only event journal on each device
+- **Backend:** Supabase/Postgres for account sync, Swift planning service (Hummingbird)
+- **AI connector:** MCP server in TypeScript on Cloudflare Workers
 - **Website:** static HTML/CSS/JS on Cloudflare
-- **Testing:** XCTest, Maestro (iPhone UI smoke), pgTAP
+- **Testing:** Swift Testing, XCTest, pgTAP
 
-<img src="assets/bar-bear.png" alt="Bar Bear Apple Watch workout views" width="420">
+<img src="assets/bar-bear.png" alt="Bar Bear on Apple Watch: warm-up set, work set, and finished workout" width="420">
 
 ## Open source
 
@@ -109,7 +110,7 @@ Eight years at ITRS working with banks and exchanges across support, presales, a
 
 ## Current focus
 
-AI-agent quality control, auditable automation, Apple platform products (macOS, iPhone, Watch), and practical developer tooling.
+AI-agent quality control, auditable automation, Mac, Windows, iPhone, and Watch apps, and practical developer tooling.
 
 Based in Manila, working globally.
 
