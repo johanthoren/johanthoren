@@ -40,7 +40,7 @@ I build practical software end to end: commercial desktop and mobile apps, AI-ag
 
 **Status:** upcoming commercial product, private source (coming to the App Store)
 
-**What it is:** an offline-first barbell strength log for iPhone and Apple Watch. Records a whole workout on the Watch with the phone left behind. Runs your own program, your coach's, or one it builds from a few questions, and works out warm-ups, plates for each gym, and your next weights. Imports and exports history as CSV. Connects to Claude, ChatGPT, and other AI assistants, with the lifter choosing what they may read and change. Built solo.
+**What it is:** an offline-first barbell strength log for iPhone and Apple Watch. Records a whole workout on the Watch with the phone left behind. Runs your own program, your coach's, or one it builds from a few questions, and works out warm-ups, plates for each gym, and your next weights. Imports and exports history as CSV. Connects to AI assistants over MCP, with the lifter choosing what they may read and change. Built solo.
 
 **Stack:**
 - **iPhone and Apple Watch:** Swift 6, SwiftUI, WatchConnectivity, HealthKit, StoreKit
@@ -60,7 +60,7 @@ I build practical software end to end: commercial desktop and mobile apps, AI-ag
 
 **Status:** actively maintained open source (v6)
 
-**Stack:** TypeScript/Node.js CLI, host plugins (Pi / Oh My Pi, Claude Code, Codex), Bats + Node test suites, skills and specialist agents, Make
+**Stack:** TypeScript/Node.js CLI, host plugins (Pi / Oh My Pi, Codex), Bats + Node test suites, skills and specialist agents, Make
 
 **What it is:** a model-native quality control plane for coding agents. Fresh specialist contexts per stage, builders never sign off their own work, durable evidence, and deterministic gates before done. Code path: capture → plan + tests (red) → implement → conditional refactor → independent review → conditional security audit. Operation path for bounded non-code work: plan → execute → independent verify. Full and lite project modes; installs as one package across agent hosts.
 
